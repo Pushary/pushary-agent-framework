@@ -138,8 +138,9 @@ On the Partner plan, if your customer has not answered the push, Pushary can pho
 - You turned calls on in **Calls** in the Pushary dashboard. Calls start once the Partner trial ends, and your brand name must be verified.
 - Your customer turned calls on in the Pushary app and confirmed their number. Calls are opt-in for each person.
 - The number is in Germany, Austria, Switzerland, the United Kingdom, the Netherlands, France, the United States or Canada.
-- The question waits long enough. Keep `timeout_seconds` at least 80 seconds longer than the call delay you set in Calls.
-- Your key is a full-access key.
+- The question waits long enough. The call rings after the delay you set in Calls (2 minutes by default), rings for about 20 seconds and talks for up to 3 minutes, so keep `timeout_seconds` at 360 or more with the default delay. The 300 second default ends before a full call.
+- Your customer is inside their calling hours (8 to 21 by default; outside them the call waits for the next window if the decision is still open then) and under their daily call limit.
+- Your key is a full-access key. A key bound to one customer never places a call.
 
 Call minutes each month: Partner Launch 30, Partner Growth 300, Partner Scale 1,000, for calls to your customers. Calls are off in a workspace in Strict data mode.
 

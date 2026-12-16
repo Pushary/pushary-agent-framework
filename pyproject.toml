@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pushary-agent-framework"
-version = "0.1.0"
+version = "0.1.1"
 description = "Phone approvals for Microsoft Agent Framework tools. A tool that needs approval pauses, a person taps Approve or Deny, the run continues."
 readme = "README.md"
 requires-python = ">=3.11"
