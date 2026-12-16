@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pushary-agent-framework"
+version = "0.1.0"
+description = "Phone approvals for Microsoft Agent Framework tools. A tool that needs approval pauses, a person taps Approve or Deny, the run continues."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Pushary", email = "business@pushary.com" }]
+keywords = [
+    "agent-framework",
+    "microsoft-agent-framework",
+    "human-in-the-loop",
+    "ai-agents",
+    "approvals",
+    "approval",
+    "tool-approval",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["pushary>=2.17.0,<3", "agent-framework-core>=1.28,<2", "pydantic>=2,<3"]
+
+[project.urls]
+Homepage = "https://pushary.com"
+Documentation = "https://pushary.com/docs/agents/adapters"
+Repository = "https://github.com/Pushary/pushary-agent-framework"
+Issues = "https://github.com/Pushary/pushary-agent-framework/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "mypy>=1.15", "mcp>=2.2,<3", "tenacity>=9.1.4,<10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pushary_agent_framework"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pushary_agent_framework", "README.md", "LICENSE", "tests", "examples"]
+
+[tool.mypy]
+strict = true
+files = ["src/pushary_agent_framework"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
