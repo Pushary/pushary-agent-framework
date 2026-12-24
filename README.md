@@ -117,6 +117,8 @@ if approvals.outcomes and not approvals.stopped:
 
 `resolve_approvals` asks about each approval request in the response, one at a time, and returns the framework's own approval responses (`request.to_function_approval_response(...)`). `approvals.message()` puts them in one user message, with a line for each denied call that tells the model why it did not run. A response with no approval requests asks nobody. Use this with streaming runs too: resolve the final response once the stream ends.
 
+`run_id` is optional. Without it, every response gets its own questions. Pass it to reuse the answers when you resolve the same run again, and use an id that belongs to that one run. This matters for a functional workflow, which numbers its requests from `auto::0` each time it runs: two runs that share a `run_id` and ask the same thing also share the answer.
+
 ## What never becomes an approval
 
 Only an answered yes runs the tool. Each of these denies it, and the model reads the reason:

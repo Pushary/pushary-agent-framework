@@ -6,6 +6,8 @@ import time
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol
+from uuid import uuid4
+from weakref import WeakKeyDictionary
 
 from agent_framework import AgentResponse, AgentRunInputs, AgentSession, Content, Message, SupportsAgentRun
 from pydantic import BaseModel, ConfigDict, ValidationError
@@ -19,7 +21,7 @@ from pushary.adapters import (
     render_approval_question,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = [
     "ApprovalOutcome",
     "ApprovalRound",
@@ -202,12 +204,22 @@ def _outcome(approval: ToolApproval, verdict: ApproverVerdict) -> ApprovalOutcom
     )
 
 
+_run_by_response: WeakKeyDictionary[AgentResponse[Any], str] = WeakKeyDictionary()
+
+
+def _run_of(response: AgentResponse[Any], run_id: str | None) -> str:
+    if run_id and str(run_id).strip():
+        return run_id
+    return _run_by_response.setdefault(response, uuid4().hex)
+
+
 async def resolve_approvals(response: AgentResponse[Any], approver: Approver, *, run_id: str = "") -> ApprovalRound:
     requests = _approval_requests(response)
+    run = _run_of(response, run_id)
     outcomes: list[ApprovalOutcome] = []
     responses: list[Content] = []
     for request in requests:
-        approval = _tool_approval(request, run_id)
+        approval = _tool_approval(request, run)
         verdict = await _verdict_for(approval, approver)
         outcomes.append(_outcome(approval, verdict))
         responses.append(request.to_function_approval_response(verdict.approved))
