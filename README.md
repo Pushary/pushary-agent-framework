@@ -146,7 +146,7 @@ On the Partner plan, if your customer has not answered the push, Pushary can pho
 
 Call minutes each month: Partner Launch 30, Partner Growth 300, Partner Scale 1,000, for calls to your customers. Calls are off in a workspace in Strict data mode.
 
-On your own phone, the Agent plan includes 10 call minutes a month, Agent Pro 20 and Team 60. The student plan includes no calls. Pushary does not yet phone you for a question from an Agent Framework app, because it only rings for agents it can identify, so on this path the question waits on your phone without a call.
+On your own phone, the Agent plan includes 10 call minutes a month, Agent Pro 20 and Team 60. The student plan includes no calls. Pushary does not yet phone you for a question from an Agent Framework app, because it only rings for agents it can identify, so on this path the question waits on your phone without a call. With calls on, you can also [call Pushary](https://pushary.com/docs/agents/phone-calls?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-agent-framework&utm_content=readme#when-you-call-pushary) yourself and hear what is waiting.
 
 This adapter does not return the call plan. To see it, create the decision with the core SDK, which returns `phoneCall` when a call is planned and `phoneCallNotPlanned` with a reason when it is not:
 
@@ -174,6 +174,8 @@ python -m mypy
 ```
 
 The example and the tests use real Agent Framework agents, tools and approval requests with a scripted model and an in-memory Pushary transport. The own-phone tests also run through Agent Framework's MCP client against an in-process MCP server. Nothing reaches a model, a phone or the Pushary API, so this proves the adapter's behaviour, not live delivery.
+
+To run `customer_approver` against the Pushary API without a phone, set `PUSHARY_API_KEY` to a [sandbox key](https://pushary.com/docs/agents/embed-testing?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-agent-framework&utm_content=guide#api-sandbox). Any plan or trial can make one. A simulator answers right away, with yes, and nobody gets a notification. Leave out the `connect` call: a sandbox key can't connect a customer.
 
 ## Source and CI
 
